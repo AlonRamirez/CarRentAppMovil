@@ -187,7 +187,7 @@ fun ContactoScreen(navController: NavController) {
                         .size(50.dp)
                         .clickable {
                             try {
-                                val phoneNumber = "+524494009556"
+                                val phoneNumber = "+524495274081"
                                 val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://api.whatsapp.com/send?phone=$phoneNumber"))
                                 intent.setPackage("com.whatsapp")
                                 context.startActivity(intent)

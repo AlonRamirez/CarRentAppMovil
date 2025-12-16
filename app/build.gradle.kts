@@ -52,8 +52,9 @@ dependencies {
     implementation("com.google.firebase:firebase-auth-ktx")
     implementation("com.google.firebase:firebase-firestore-ktx")
     implementation("com.google.firebase:firebase-storage-ktx")
-
+    implementation("com.google.android.gms:play-services-wallet:19.4.0")
     // Jetpack Compose
+    implementation("androidx.browser:browser:1.8.0")
     implementation("androidx.compose.material3:material3:1.3.0")
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
@@ -77,6 +78,7 @@ dependencies {
 
     implementation(libs.androidx.foundation) 
     implementation(libs.androidx.ui)
+    implementation(libs.play.services.wallet)
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
