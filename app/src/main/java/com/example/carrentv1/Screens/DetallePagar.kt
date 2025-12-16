@@ -1,5 +1,6 @@
 package com.example.carrentv1.Screens
 
+import android.annotation.SuppressLint
 import android.widget.Toast
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -30,6 +31,7 @@ import androidx.compose.ui.res.stringResource
 import com.google.android.gms.wallet.PaymentDataRequest
 import com.google.android.gms.wallet.AutoResolveHelper
 
+@SuppressLint("ContextCastToActivity")
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ResumenPagoScreen(
@@ -230,6 +232,25 @@ fun ResumenPagoScreen(
             }
 
             Spacer(modifier = Modifier.height(16.dp))
+            Button(
+                onClick = {
+                    // 🔥 Guardar carId para Google Pay
+                    paymentViewModel.carId = carId
+
+                    val requestJson = getGooglePayRequest(totalPrice ?: "0.00")
+                    val request = PaymentDataRequest.fromJson(requestJson.toString())
+
+                    AutoResolveHelper.resolveTask(
+                        paymentsClient.loadPaymentData(request),
+                        activity,
+                        991
+                    )
+                },
+                modifier = Modifier.fillMaxWidth().height(56.dp),
+                shape = RoundedCornerShape(12.dp)
+            ) {
+                Text("Pagar con Google Pay", fontSize = 18.sp, fontWeight = FontWeight.Bold)
+            }
 
             // Botón de PayPal
             Button(

@@ -64,18 +64,6 @@ fun  AppNavegation (){
             val carId = backStackEntry.arguments?.getString("carId")
             NuevoAlquilerScreen(navController, carId = carId) // ¡Pasar el carId a NuevoAlquilerScreen!
         }
-        // **CORRECCIÓN AQUÍ: `ResumenPago` ahora espera carId y totalPrice**
-        composable(
-            route = AppScreens.ResumenPago.route,
-            arguments = listOf(
-                navArgument("carId") { type = NavType.StringType },
-                navArgument("totalPrice") { type = NavType.StringType }
-            )
-        ) { backStackEntry ->
-            val carId = backStackEntry.arguments?.getString("carId")
-            val totalPrice = backStackEntry.arguments?.getString("totalPrice")
-            ResumenPagoScreen(navController, carId = carId, totalPrice = totalPrice)
-        }
         composable(route = AppScreens.Ajustes.route){
             ConfiguracionScreen(navController)
         }

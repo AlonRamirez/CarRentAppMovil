@@ -23,7 +23,6 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
 import com.example.carrentv1.Navegation.AppScreens
 import com.example.carrentv1.Screens.*
-import com.example.carrentv1.ui.screens.PantallaAutos
 import com.example.carrentv1.ui.screens.TerminosYCondicionesScreenResponsive
 import com.google.accompanist.navigation.animation.AnimatedNavHost
 import com.google.accompanist.navigation.animation.composable
@@ -37,6 +36,7 @@ import androidx.compose.runtime.collectAsState // Importar collectAsState
 import androidx.compose.runtime.getValue // Importar getValue
 import androidx.compose.ui.platform.LocalContext // Importar LocalContext
 import androidx.compose.runtime.remember // <--- Añadir esta línea
+import androidx.navigation.compose.composable
 import com.google.accompanist.navigation.animation.rememberAnimatedNavController
 import com.google.android.gms.wallet.AutoResolveHelper
 
@@ -164,6 +164,7 @@ fun AppNavigation(paymentViewModel: PaymentViewModel, navController: NavHostCont
                 navArgument("totalPrice") { type = NavType.StringType }
             )
         ) { backStackEntry ->
+
             val carId = backStackEntry.arguments?.getString("carId")
             val totalPrice = backStackEntry.arguments?.getString("totalPrice")
 
